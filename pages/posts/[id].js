@@ -1,5 +1,6 @@
 import Layout from '../../components/layout';
 import { getAllPostIds, getPostData } from '../../lib/posts';
+import Head from 'next/head';
 
 export async function getStaticProps({ params }) {
     // Add the "await" keyword like this:
@@ -24,13 +25,17 @@ export async function getStaticPaths() {
 export default function Post({ postData }) {
     return (
         <Layout>
+            <Head>
+                <title>{postData.title}</title>
+            </Head>
+            
             {postData.title}
-            <br/>
+            <br />
             {postData.id}
-            <br/>
+            <br />
             {postData.date}
-            <br/>
-            <div dangerouslySetInnerHTML={{__html: postData.contentHtml}}/>
+            <br />
+            <div dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
         </Layout>
     );
 }
